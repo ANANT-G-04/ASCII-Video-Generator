@@ -34,6 +34,10 @@ screen_height = 650
 screen = pygame.display.set_mode((screen_width, screen_height))
 pygame.display.set_caption('VIRAL INSTA')
 
+fourcc=cv2.VideoWriter_fourcc(*'mp4v')
+
+output=cv2.VideoWriter('output.mp4',fourcc,fps,(screen_width,screen_height))
+
 
 
 ascii_chars = " .:-=+*#%@"
@@ -136,10 +140,30 @@ while running:
     #Update display
     pygame.display.flip()
 
+    
+
+
+    #st
+    frame = pygame.surfarray.array3d(screen)
+
+
+    frame = np.transpose(frame, (1, 0, 2))
+
+
+    frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
+
+
+    output.write(frame)
+    #end
+
     #Control playback speed
     clock.tick(fps)
 
 #Finally done
+
+output.release()
+
+
 cap.release()
 pygame.quit()
 sys.exit()
