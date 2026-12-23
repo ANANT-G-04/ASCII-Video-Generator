@@ -70,7 +70,7 @@ clahe = cv2.createCLAHE(
 clock = pygame.time.Clock()
 
 running = True
-
+frame_count=0
 while running:
 
     ret, frame = cap.read()
@@ -154,6 +154,7 @@ while running:
 
 
     output.write(frame)
+    frame_count+=1
     #end
 
     #Control playback speed
@@ -163,6 +164,10 @@ while running:
 
 output.release()
 
+
+print('Frames saved ',frame_count)
+print('Original FPS ',fps)
+print('Expected duration ',frame_count/fps)
 
 cap.release()
 pygame.quit()
